@@ -232,7 +232,7 @@ namespace ObjectOrientedPractics.View.Panels
         /// <summary>
         /// Обновляет список в <see cref="DiscountsCheckedList"/>.
         /// </summary>
-        private void RefreshDiscountList()
+        public void RefreshDiscountList()
         {
             _isUpdatingDiscounts = true;
 
