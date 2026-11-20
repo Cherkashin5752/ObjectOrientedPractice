@@ -83,6 +83,10 @@ namespace ObjectOrientedPractics
             {
                 ordersTab1.UpdateOrders();
             }
+            if (tabControl1.SelectedTab == CartsTab)
+            {
+                cartsTab1.RefreshDiscountList();
+            }
         }
     }
 }
