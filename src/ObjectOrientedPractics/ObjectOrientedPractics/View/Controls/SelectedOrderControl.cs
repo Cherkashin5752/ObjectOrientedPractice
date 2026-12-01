@@ -65,6 +65,8 @@ namespace ObjectOrientedPractics.View.Controls
         /// </summary>
         private void RefreshCurrentOrderInfo()
         {
+            if (CurrentOrder == null) return;
+
             IdTextBox.Text = CurrentOrder.Id.ToString();
             CreatedTextBox.Text = CurrentOrder.CreateTime.ToString();
             StatusComboBox.SelectedItem = CurrentOrder.Status;

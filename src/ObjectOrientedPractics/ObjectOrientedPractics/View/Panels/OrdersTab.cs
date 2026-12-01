@@ -139,5 +139,31 @@ namespace ObjectOrientedPractics.View.Panels
                 }
             }
         }
+
+        /// <summary>
+        /// Обновляет данные вкладки по актуальному состоянию списка покупателей.
+        /// </summary>
+        public void RefreshDate()
+        {
+            Order previousOrder = SelectedOrderControl.CurrentOrder;
+
+            UpdateOrders();
+
+            var grid = OrderControl.OrdersDataGridView;
+            int index = previousOrder != null ? Orders.IndexOf(previousOrder) : -1;
+
+            if (index >= 0)
+            {
+                grid.ClearSelection();
+                grid.Rows[index].Selected = true;
+                grid.CurrentCell = grid.Rows[index].Cells[0];
+                SelectedOrderControl.CurrentOrder = previousOrder;
+            }
+            else
+            {
+                grid.ClearSelection();
+                SelectedOrderControl.CurrentOrder = null;
+            }
+        }
     }
 }

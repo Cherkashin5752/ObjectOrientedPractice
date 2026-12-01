@@ -35,6 +35,7 @@ namespace ObjectOrientedPractics
             catch { }
 
             itemsTab1.Items = _store.Items;
+            itemsTab1.ItemsChanged += ItemsTab_ItemChanged;
             
             customersTab1.Customers = _store.Customers;
             
@@ -72,21 +73,10 @@ namespace ObjectOrientedPractics
             ProjectSerializer.Serialize<Store>(_store, "Saved Data\\Store Object.json");
         }
 
-        /// <summary>
-        /// Обработка события переключения вкладки tabControl1.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void ItemsTab_ItemChanged(object sender, EventArgs e)
         {
-            if (tabControl1.SelectedTab == OrdersTab)
-            {
-                ordersTab1.UpdateOrders();
-            }
-            if (tabControl1.SelectedTab == CartsTab)
-            {
-                cartsTab1.RefreshDiscountList();
-            }
+            cartsTab1.RefreshData();
+            ordersTab1.RefreshDate();
         }
     }
 }

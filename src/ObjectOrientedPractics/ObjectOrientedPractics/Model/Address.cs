@@ -38,6 +38,8 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         private string _apartment;
 
+        public event EventHandler AddressChanged;
+
         /// <summary>
         /// Возвращает и задаёт индекс покупателя.
         /// </summary>
@@ -46,10 +48,12 @@ namespace ObjectOrientedPractics.Model
             get { return _index; }
             set
             {
-                if (ValueValidator.ValueInRange(value, 100_000, 999_999, "Index"))
-                {
-                    _index = value;
-                }
+                if (_index == value) return;
+
+                ValueValidator.ValueInRange(value, 100_000, 999_999, "Index");
+
+                _index = value;
+                AddressChanged?.Invoke(this, null);
             }
         }
 
@@ -61,10 +65,12 @@ namespace ObjectOrientedPractics.Model
             get { return _country; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 50, "Country"))
-                {
-                    _country = value;
-                }
+                if (_country == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 50, "Country");
+
+                _country = value;
+                AddressChanged?.Invoke(this, null);
             }
         }
 
@@ -76,10 +82,12 @@ namespace ObjectOrientedPractics.Model
             get { return _city; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 50, "City"))
-                {
-                    _city = value;
-                }
+                if (_city == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 50, "City");
+                
+                _city = value;
+                AddressChanged?.Invoke(this, null);
             }
         }
         /// <summary>
@@ -90,10 +98,12 @@ namespace ObjectOrientedPractics.Model
             get { return _street; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 100, "Street"))
-                {
-                    _street = value;
-                }
+                if (_street == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 100, "Street");
+            
+                _street = value;
+                AddressChanged?.Invoke(this, null);
             }
         }
 
@@ -105,10 +115,12 @@ namespace ObjectOrientedPractics.Model
             get { return _building; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 10, "Building"))
-                {
-                    _building = value;
-                }
+                if (_building == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 10, "Building");
+            
+                _building = value;
+                AddressChanged?.Invoke(this, null);
             }
         }
 
@@ -120,10 +132,12 @@ namespace ObjectOrientedPractics.Model
             get { return _apartment; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 10, "Apartment"))
-                {
-                    _apartment = value;
-                }
+                if (_apartment == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 10, "Apartment");
+
+                _apartment = value;
+                AddressChanged?.Invoke(this, null);    
             }
         }
 

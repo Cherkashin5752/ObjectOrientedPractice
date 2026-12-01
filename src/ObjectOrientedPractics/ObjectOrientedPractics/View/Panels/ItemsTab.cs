@@ -20,6 +20,8 @@ namespace ObjectOrientedPractics.View.Panels
         /// </summary>
         private BindingList<Item> _displayedItems = new();
 
+        public event EventHandler ItemsChanged;
+
         /// <summary>
         /// Возвращает и задаёт список товаров.
         /// </summary>
@@ -89,6 +91,7 @@ namespace ObjectOrientedPractics.View.Panels
         {
             Item newItem = new Item();
             Items.Add(newItem);
+            ItemsChanged?.Invoke(this, null);
             UpdateDisplayedItems();
         }
 
@@ -101,6 +104,7 @@ namespace ObjectOrientedPractics.View.Panels
         {
             Item newItem = ItemFactory.GenerateItem();
             Items.Add(newItem);
+            ItemsChanged?.Invoke(this, null);
             UpdateDisplayedItems();
         }
 
@@ -114,12 +118,14 @@ namespace ObjectOrientedPractics.View.Panels
             if (ItemsListBox.SelectedItem is not Item selectedItem) return;
             
             Items.Remove(selectedItem);
+            ItemsChanged?.Invoke(this, null);
 
             ItemsListBox.SelectedIndex = -1;
 
             UpdateDisplayedItems();
 
             ClearItemsInfo();
+
         }
 
         /// <summary>
@@ -135,6 +141,8 @@ namespace ObjectOrientedPractics.View.Panels
             try
             {
                 selectedItem.Cost = double.Parse(CostTextBox.Text);
+                ItemsChanged?.Invoke(this, null);
+
                 CostTextBox.BackColor = Color.White;
             }
             catch { CostTextBox.BackColor = Color.LightPink; }
@@ -153,6 +161,8 @@ namespace ObjectOrientedPractics.View.Panels
             try
             {
                 selectedItem.Name = NameTextBox.Text;
+                ItemsChanged?.Invoke(this, null);
+
                 NameTextBox.BackColor = Color.White;
             }
             catch { NameTextBox.BackColor = Color.LightPink; }
@@ -187,6 +197,8 @@ namespace ObjectOrientedPractics.View.Panels
             try
             {
                 selectedItem.Info = DescriptionTextBox.Text;
+                ItemsChanged?.Invoke(this, null);
+
                 DescriptionTextBox.BackColor = Color.White;
             }
             catch { DescriptionTextBox.BackColor = Color.LightPink; }

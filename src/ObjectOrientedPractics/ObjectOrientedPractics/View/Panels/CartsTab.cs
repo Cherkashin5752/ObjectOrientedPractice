@@ -264,5 +264,35 @@ namespace ObjectOrientedPractics.View.Panels
         {
             return DiscountsCheckedList.CheckedItems.Cast<IDiscount>().ToList();
         }
+
+        /// <summary>
+        /// Одновляет данные вкладки по актоальному состоянию списков товаров и покупателей.
+        /// </summary>
+        public void RefreshData()
+        {
+            int itemIndex = ItemsCartsListBox.SelectedIndex;
+            Items.ResetBindings();
+            ItemsCartsListBox.SelectedIndex = itemIndex < Items.Count ? itemIndex : -1;
+
+            Customer previousCustomer = CurrentCustomer;
+            Customers.ResetBindings();
+
+            if (previousCustomer != null && Customers.Contains(previousCustomer))
+            {
+                CustomerComboBox.SelectedItem = previousCustomer;
+            }
+            else
+            {
+                CustomerComboBox.SelectedIndex = -1;
+            }
+
+            if (CurrentCustomer != null)
+            {
+                CurrentCustomer.Cart.Items.ResetBindings();
+            }
+
+            RefreshDiscountList();
+            RefreshCartAmount();
+        }
     }
 }

@@ -28,6 +28,12 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         private double _cost;
 
+        public event EventHandler NameChanged;
+
+        public event EventHandler CostChanged;
+
+        public event EventHandler InfoChanged;
+
         /// <summary>
         /// Возвращает Id товара.
         /// </summary>
@@ -41,10 +47,12 @@ namespace ObjectOrientedPractics.Model
             get { return _name; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 200, "Name"))
-                {
-                    _name = value;
-                }
+                if (_name == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 200, "Name");
+
+                _name = value;
+                NameChanged?.Invoke(this, null);
             }
         }
 
@@ -56,10 +64,12 @@ namespace ObjectOrientedPractics.Model
             get { return _info; }
             set
             {
-                if (ValueValidator.AssertStringOnLength(value, 1000, "Info"))
-                {
-                    _info = value;
-                }
+                if (_info == value) return;
+
+                ValueValidator.AssertStringOnLength(value, 1000, "Info");
+
+                _info = value;
+                InfoChanged?.Invoke(this, null);
             }
         }
 
@@ -71,10 +81,12 @@ namespace ObjectOrientedPractics.Model
             get { return _cost; }
             set
             {
-                if (ValueValidator.ValueInRange(value, 0.0, 100000.0, "Cost"))
-                {
-                    _cost = value;
-                }
+                if (_cost == value) return;
+
+                ValueValidator.ValueInRange(value, 0.0, 100000.0, "Cost");
+
+                _cost = value;
+                CostChanged?.Invoke(this, null);
             }
         }
 

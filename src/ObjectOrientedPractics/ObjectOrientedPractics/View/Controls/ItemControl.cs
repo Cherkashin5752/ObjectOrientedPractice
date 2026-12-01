@@ -6,7 +6,7 @@ namespace ObjectOrientedPractics.View.Controls
     public partial class ItemControl : UserControl
     {
         private Item _currentItem;
-        
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Item CurrentItem
         {
