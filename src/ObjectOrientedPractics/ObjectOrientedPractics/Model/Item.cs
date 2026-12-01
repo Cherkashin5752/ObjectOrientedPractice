@@ -28,10 +28,19 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         private double _cost;
 
+        /// <summary>
+        /// Событие, оповещающее о изменении именования товара.
+        /// </summary>
         public event EventHandler NameChanged;
 
+        /// <summary>
+        /// Событие, оповещающее о изменении стоимости товара.
+        /// </summary>
         public event EventHandler CostChanged;
 
+        /// <summary>
+        /// Событие, оповещающее о изменении информации о товаре.
+        /// </summary>
         public event EventHandler InfoChanged;
 
         /// <summary>
@@ -132,11 +141,20 @@ namespace ObjectOrientedPractics.Model
             _idCounter = ++maxId;
         }
     
+        /// <summary>
+        /// Создаёт копию текущего товара.
+        /// </summary>
+        /// <returns>экземпляр класса <see cref="Item"></returns>
         public object Clone()
         {
             return new Item(this.Name, this.Info, this.Cost, this.Category);
         }
 
+        /// <summary>
+        /// Проверяет, равны ли состояния двух различных товаров.
+        /// </summary>
+        /// <param name="item">Второй товар, с которым происходит сравнение.</param>
+        /// <returns>true, если состояния равно, иначе false.</returns>
         public bool Equals(Item item)
         {
             if (item == null) return false;
@@ -152,6 +170,11 @@ namespace ObjectOrientedPractics.Model
             return false;
         }
 
+        /// <summary>
+        /// Проверяет, какой из товаров больше.
+        /// </summary>
+        /// <param name="item">Товар, с которым происходит сравнение.</param>
+        /// <returns>0, если товары равно, 1 если первый больше, -1 если второй больше.</returns>
         public int CompareTo(Item item)
         {
             if (item == null) return 1;

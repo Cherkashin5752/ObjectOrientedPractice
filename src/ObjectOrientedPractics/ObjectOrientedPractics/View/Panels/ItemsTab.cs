@@ -20,6 +20,9 @@ namespace ObjectOrientedPractics.View.Panels
         /// </summary>
         private BindingList<Item> _displayedItems = new();
 
+        /// <summary>
+        /// Событие, оповещающее о изменении списка товаров или самих товаров.
+        /// </summary>
         public event EventHandler ItemsChanged;
 
         /// <summary>
@@ -76,7 +79,11 @@ namespace ObjectOrientedPractics.View.Panels
             catch { }
         }
 
-
+        /// <summary>
+        /// Обработчик события загрузки окна.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргумент события.</param>
         private void ItemsTab_Load(object sender, EventArgs e)
         {
             UpdateDisplayedItems();
@@ -261,6 +268,12 @@ namespace ObjectOrientedPractics.View.Panels
             UpdateDisplayedItems();
         }
 
+        /// <summary>
+        /// Применения выбранной сортировки к списку товаров.
+        /// </summary>
+        /// <param name="items">Сортируемый список товаров.</param>
+        /// <param name="sortType">Тип сортировки.</param>
+        /// <returns></returns>
         private BindingList<Item> ApplySort(List<Item> items, SortTypes sortType)
         {
             return sortType switch
@@ -271,6 +284,9 @@ namespace ObjectOrientedPractics.View.Panels
             };
         }
 
+        /// <summary>
+        /// Обновляет список показываемых товаров.
+        /// </summary>
         private void UpdateDisplayedItems()
         {
             Item previousItem = ItemsListBox.SelectedItem as Item;
@@ -323,6 +339,9 @@ namespace ObjectOrientedPractics.View.Panels
             DescriptionTextBox.BackColor = Color.White;
         }
 
+        /// <summary>
+        /// Обновляет ItemsListBox.
+        /// </summary>
         private void UpdateItemsListBox()
         {
             ItemsListBox.DataSource = null;

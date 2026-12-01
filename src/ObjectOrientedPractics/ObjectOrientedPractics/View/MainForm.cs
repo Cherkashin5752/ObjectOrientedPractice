@@ -73,6 +73,11 @@ namespace ObjectOrientedPractics
             ProjectSerializer.Serialize<Store>(_store, "Saved Data\\Store Object.json");
         }
 
+        /// <summary>
+        /// Обработчик события изменения состояния списка товаров и самих товаров.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргумент события.</param>
         private void ItemsTab_ItemChanged(object sender, EventArgs e)
         {
             cartsTab1.RefreshData();
